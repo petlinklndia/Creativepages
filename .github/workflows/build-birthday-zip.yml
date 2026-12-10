@@ -1,0 +1,22 @@
+name: Build birthday upload ZIP
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create upload ZIP
+        run: |
+          mkdir -p site
+          cp index.html site/index.html
+          cd site
+          zip -r ../sanjj-birthday.zip .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sanjj-birthday
+          path: sanjj-birthday.zip
+          if-no-files-found: error
