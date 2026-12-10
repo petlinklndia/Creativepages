@@ -1,5 +1,9 @@
 name: Package birthday website for Cloudflare Pages
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/package-cloudflare-pages.yml'
   workflow_dispatch:
 jobs:
   package:
