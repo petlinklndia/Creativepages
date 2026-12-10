@@ -1,0 +1,19 @@
+name: Package birthday website for Cloudflare Pages
+on:
+  workflow_dispatch:
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare Cloudflare Pages upload
+        run: |
+          mkdir -p pages-upload
+          cp index.html pages-upload/index.html
+          cd pages-upload
+          zip -r ../sanjj-birthday-cloudflare.zip .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sanjj-birthday-cloudflare
+          path: sanjj-birthday-cloudflare.zip
+          if-no-files-found: error
